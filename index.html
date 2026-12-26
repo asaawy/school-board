@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sultan School Board</title>
+<style>
+  :root{
+    --bg:#f1f6f2; --card:#ffffff; --ink:#15271d; --muted:#6d7d73;
+    --line:#dce8e0; --shadow:0 2px 12px rgba(20,39,29,.07);
+    --green:#1f8a4c; --green2:#36b36a;
+    --A:#0d9488; --E:#2563eb; --Q:#b45309; --R:#db2777; --M:#7c3aed; --P:#ea580c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding:clamp(10px,2vw,26px)}
+  .wrap{max-width:1120px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);
+    border-top:4px solid var(--green);border-radius:18px;padding:clamp(12px,2vw,20px) clamp(16px,2.4vw,24px);box-shadow:var(--shadow);margin-bottom:14px}
+  .logo{height:clamp(44px,7vw,66px);width:auto;flex:0 0 auto}
+  .brand .txt{flex:1;min-width:140px}
+  .brand .ar{font-size:clamp(15px,2.2vw,20px);font-weight:800;line-height:1.2;color:var(--ink)}
+  .brand .en{font-size:clamp(12px,1.5vw,14px);color:var(--muted);margin-top:2px}
+  .brand .clock{text-align:right;flex:0 0 auto;margin-left:auto}
+  .brand .clock .t{font-size:clamp(20px,3vw,30px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--green)}
+  .brand .clock .d{font-size:clamp(11px,1.4vw,14px);color:var(--muted)}
+  .banner{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;
+    padding:9px 13px;font-size:clamp(11px,1.3vw,13px);margin-bottom:14px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+  @media(max-width:620px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px}
+  .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-bottom:8px}
+  .now-subj{font-size:clamp(22px,3.6vw,32px);font-weight:800;line-height:1.1}
+  .now-ar{font-size:clamp(14px,1.8vw,18px);color:var(--muted);margin-top:2px}
+  .now-meta{margin-top:10px;font-size:clamp(13px,1.6vw,15px);color:var(--muted)}
+  .pill{display:inline-block;padding:3px 11px;border-radius:999px;color:#fff;font-weight:700;font-size:13px;margin-top:10px}
+  .big-none{font-size:clamp(18px,2.6vw,24px);font-weight:700;color:var(--muted)}
+  .section-title{font-size:clamp(15px,2vw,19px);font-weight:800;margin:22px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .today-list{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .row .emo{font-size:20px;width:26px;text-align:center;flex:0 0 auto}
+  .row .time{font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(13px,1.6vw,15px);min-width:108px;color:var(--muted)}
+  .row .sub{font-weight:700;font-size:clamp(14px,1.8vw,16px)}
+  .row .sub span{font-weight:500;color:var(--muted);font-size:.85em}
+  .row .tch{margin-left:auto;color:var(--muted);font-size:clamp(12px,1.5vw,14px)}
+  .row.past{opacity:.42}
+  .row.live{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset}
+  .grid-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:640px}
+  th,td{padding:8px 6px;text-align:center;font-size:clamp(11px,1.4vw,13px);border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:700;position:sticky;top:0;background:var(--card)}
+  td.tcol{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap;font-weight:600}
+  th.today,td.today{background:#eafaf0}
+  .chip{display:block;color:#fff;border-radius:8px;padding:5px 4px;font-weight:700;font-size:clamp(10px,1.3vw,12px);line-height:1.18}
+  .chip small{display:block;font-weight:500;opacity:.92;font-size:.82em}
+  .langbar{display:flex;align-items:center;gap:6px;margin:-4px 0 10px}
+  .langbar button{border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:700;
+    font-size:13px;padding:5px 12px;border-radius:999px;cursor:pointer}
+  .langbar button.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .langbar .hint{color:var(--muted);font-size:12px;margin-left:4px}
+  .msgs{display:flex;flex-direction:column;gap:8px}
+  .msg{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 13px;cursor:pointer}
+  .msg.important{border-color:#f6c667;background:#fffdf5}
+  .msg .mt{font-size:19px;flex:0 0 auto;width:24px;text-align:center}
+  .msg .mb{flex:1;min-width:0}
+  .msg .subj{font-weight:700;font-size:clamp(13px,1.6vw,15px)}
+  .msg .who{color:var(--muted);font-size:clamp(11px,1.4vw,13px);margin-top:3px}
+  .msg .detail{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);
+    white-space:pre-wrap;line-height:1.6;font-size:clamp(12px,1.5vw,14px);color:var(--ink)}
+  .msg.open .detail{display:block}
+  .msg .end{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}
+  .msg .dt{color:var(--muted);font-size:clamp(11px,1.3vw,12px);white-space:nowrap}
+  .msg .cv{color:var(--muted);font-size:14px;transition:transform .15s}
+  .msg.open .cv{transform:rotate(90deg)}
+  .count{color:var(--muted);font-size:13px;font-weight:600;margin-left:auto}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <img class="logo" src="logo.png" alt="Riyadh Schools">
+    <div class="txt">
+      <div class="ar" dir="rtl">الروضة · سلطان · KG2-E</div>
+      <div class="en">Kindergarten · remote classes on Teams</div>
+    </div>
+    <div class="clock"><div class="t" id="clock">--:--</div><div class="d" id="date"></div></div>
+  </div>
+
+  <div class="banner" id="banner">Schedule below is a sample week. Next week's real timetable loads tonight once the school publishes it. Messages synced 26 Dec, 4:38 PM.</div>
+
+  <div class="cards">
+    <div class="card"><div class="lbl">On now</div><div id="now"></div></div>
+    <div class="card"><div class="lbl">Up next</div><div id="next"></div></div>
+  </div>
+
+  <div class="section-title" id="todayTitle">📅 Today</div>
+  <div class="today-list" id="today"></div>
+
+  <div class="section-title">🗓️ This week</div>
+  <div class="grid-scroll"><table id="week"></table></div>
+
+  <div class="section-title">📣 Latest from school <span class="count" id="count"></span></div>
+  <div class="langbar">
+    <button id="enBtn" class="on">English</button>
+    <button id="arBtn">العربية</button>
+    <span class="hint">tap a message to read it</span>
+  </div>
+  <div class="msgs" id="msgs"></div>
+
+  <footer>
+    From Classera, Riyadh Schools. Times in Riyadh time.<br>
+    Sample schedule, week of 20 to 24 Dec 2026. Messages are a snapshot from 26 Dec 2026, refreshed when synced. Login codes and private links are not shown.
+  </footer>
+</div>
+
+<script>
+const SUBJ={
+  A:{en:"Arabic",ar:"العربية",t:"Ms. Mona",c:"var(--A)",e:"📖"},
+  E:{en:"English",ar:"الإنجليزية",t:"Ms. Nouf",c:"var(--E)",e:"🔤"},
+  Q:{en:"Quran",ar:"القرآن",t:"Ms. Wadha",c:"var(--Q)",e:"🕌"},
+  R:{en:"Art",ar:"الرسم",t:"Ms. Abrar",c:"var(--R)",e:"🎨"},
+  M:{en:"Music",ar:"الموسيقى",t:"Ms. Noura",c:"var(--M)",e:"🎵"},
+  P:{en:"PE",ar:"الرياضة",t:"Ms. Sara",c:"var(--P)",e:"⚽"}
+};
+const PER=[[435,480],[480,510],[510,540],[540,570],[570,600],[600,630],[630,660],[660,690],[690,720],[720,750],[750,780]];
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday"];
+const GRID=[
+ ["A","A","A","A","E"],["E","E","R","E","Q"],["E","E","E","E","E"],
+ ["A","A","A","Q","A"],["A","M","Q","E","A"],["R","A","A","E","A"],
+ ["E","E","E","E","E"],["E","E","E","P","A"],["E","A","A","E","E"],
+ ["A","M","A","A","P"],["A","A","P","A","A"]
+];
+const MSGS=[
+ {k:"system",who:"Classera",dt:"22 Dec",imp:false,
+  sEn:"Discover your child's talents (Mawhiba)",sAr:"ساعد ابنك على اكتشاف قدراته مع موهبة",
+  bEn:"Dear parents,\nClassera invites you to register your children in the national gifted-students program (Mawhiba), for grades 3 to 10, via the multiple mental-abilities scale.\nRegistration is open until 28 December 2026.\nDetails: s.mawhiba.sa/NPG\n(General Classera promo; it targets grade 3 and up, so likely not for KG.)",
+  bAr:"أولياء الأمور الكرام،\nتدعوكم كلاسيرا لتسجيل أبنائكم في البرنامج الوطني للكشف عن الموهوبين، للطلبة من الصف الثالث الابتدائي إلى الأول الثانوي، عبر مقياس موهبة للقدرات العقلية المتعددة.\nالتسجيل متاح حتى 28 ديسمبر 2026م.\nللتفاصيل: s.mawhiba.sa/NPG\n(رسالة عامة من كلاسيرا، تستهدف الصف الثالث فأعلى.)"},
+ {k:"admin",who:"Nsreen Alsanie",dt:"22 Dec",imp:true,
+  sEn:"About the long break",sAr:"بخصوص الإجازة المطولة",
+  bEn:"Dear KG parents,\nPer the approved school calendar, Wednesday and Thursday 23-24 December 2026 are an extended holiday.\nRemote learning for kindergarten resumes Sunday 27 December 2026, and Thursday 31 December 2026 is the last school day of the first term.\n(Attachment: 2026-2027 academic calendar.)",
+  bAr:"المكرمون أولياء أمور أطفال الروضة،\nوفقًا للتقويم الدراسي المعتمد، يومَا الأربعاء والخميس 23 و24 ديسمبر 2026م إجازة مطولة.\nوتُستأنف الدراسة عن بُعد لمرحلة الروضة يوم الأحد 27 ديسمبر 2026م، على أن يكون الخميس 31 ديسمبر 2026م آخر يوم دراسي في الفصل الأول.\n(مرفق: التقويم الدراسي 2026-2027.)"},
+ {k:"teacher",who:"Ms. Mona",dt:"21 Dec",imp:false,
+  sEn:"Science",sAr:"علوم",
+  bEn:"Hello,\nTomorrow's Science class is a group activity. Please prepare for class time:\n• Cut fruit of your choice\n• Milk or water\n• A blender\n• A cup\nThe children will make a healthy fruit drink. Goals: notice the change in the fruit, use the senses to describe, and describe the preparation steps.\nWhen: Tuesday, during the activity period, on Classera.",
+  bAr:"السلام عليكم،\nغدًا حصة العلوم جماعية. يرجى تجهيز الأدوات وقت الحصة:\n• فواكه مقطّعة من اختياركم\n• حليب أو ماء\n• خلّاط\n• كأس\nسنحضّر مشروبًا صحيًا من الفواكه. الأهداف: ملاحظة تغيّر شكل الفاكهة، استخدام الحواس في الوصف، ووصف خطوات الإعداد.\nالموعد: الثلاثاء في حصة النشاط عبر منصة كلاسيرا."},
+ {k:"teacher",who:"Ms. Noura",dt:"19 Dec",imp:false,
+  sEn:"Music: Hour of Code",sAr:"موسيقى — ساعة البرمجة",
+  bEn:"Hello,\nTomorrow we'll do the Hour of Code. Login codes for each child were attached (CodeAI file).\n(Login codes removed from this page for privacy.)",
+  bAr:"السلام عليكم،\nسنطبّق غدًا بإذن الله (ساعة البرمجة). أُرفقت أكواد الدخول لكل طفل (ملف CodeAI).\n(أكواد الدخول حُذفت من هذه الصفحة للخصوصية.)"},
+ {k:"teacher",who:"Ms. Mona",dt:"19 Dec",imp:false,
+  sEn:"Arabic",sAr:"عربي",
+  bEn:"(No text — attachment only.)",bAr:"(لا يوجد نص — مرفق فقط.)"},
+ {k:"teacher",who:"Ms. Mona",dt:"19 Dec",imp:false,
+  sEn:"Arabic",sAr:"عربي",
+  bEn:"Dear parents,\nAn invitation to join the Hour of Code with the children. Use the card sent to log in with the child's name; after finishing, confirm participation to get a certificate in the child's name.\n— Ms. Mona\n(Login details removed for privacy.)",
+  bAr:"أولياء الأمور الكرام،\nدعوة للمشاركة في تفعيل (ساعة البرمجة) مع أطفالنا. استخدموا البطاقة المرسلة للدخول باسم الطفل، وبعد الانتهاء أكّدوا المشاركة للحصول على شهادة إنجاز باسم الطفل.\nالمعلمة منى\n(تفاصيل الدخول حُذفت للخصوصية.)"},
+ {k:"teacher",who:"Ms. Mona",dt:"17 Dec",imp:false,
+  sEn:"Arabic & English",sAr:"عربي وإنجليزي",
+  bEn:"Hello,\nThe Hour of Code runs on Sunday 20 December 2026 in the first minutes of period 1, via Code.org.\nA login card was sent for each child.\n(Class code and login link removed for privacy.)\nKG2E teachers: Mona and Nouf.",
+  bAr:"السلام عليكم،\nتُفعّل (ساعة البرمجة) يوم الأحد 20 ديسمبر 2026م في الدقائق الأولى من الحصة الأولى عبر منصة Code.org.\nأُرسلت بطاقة دخول لكل طفل.\n(رمز القسم ورابط الدخول حُذفا للخصوصية.)\nمعلمات فصل روضة متقدم KG2E: منى ونوف."},
+ {k:"admin",who:"Hanan Alhaydar",dt:"17 Dec",imp:false,
+  sEn:"Encourage attendance",sAr:"معًا نشجع أطفالنا على الحضور",
+  bEn:"Dear mothers,\nAttendance next week matters for tracking and assessing levels. A simple idea: write the child's name on the attached picture, add their photo, and give a star for each day they attend the virtual classes. If the child collects five stars by the end of the week, they earn a Friday reward of your choice (an outing, visiting friends, a toy...).\nContact via Classera or extension 4310.\n— Counselor Hanan Alhaydar",
+  bAr:"أمهاتنا العزيزات،\nنظرًا لأهمية الحضور خلال الأسبوع القادم في متابعة وتقييم المستويات، إليكم فكرة بسيطة: اكتبوا اسم الطفل في الصورة المرفقة وأضيفوا صورته، وامنحوه نجمة عن كل يوم يحضر فيه الحصص الافتراضية. وإذا جمع خمس نجمات بنهاية الأسبوع، يستحق مكافأة يوم الجمعة من اختياركم (رحلة، زيارة أصدقاء، لعبة...).\nللتواصل عبر كلاسيرا أو التحويلة 4310.\nالأخصائية/ حنان الحيدر"},
+ {k:"admin",who:"Admin",dt:"17 Dec",imp:true,
+  sEn:"First-term assessment",sAr:"تقييم نهاية الفصل الأول",
+  bEn:"Dear mothers,\nStarting next Sunday, the end-of-first-term assessment begins, to measure the children's mastery of the skills and knowledge gained.\nPlease ensure regular, on-time attendance at all virtual classes on Classera, with no absences, so teachers can assess accurately.\n— Kindergarten administration",
+  bAr:"أمهاتنا العزيزات،\nابتداءً من الأحد القادم يبدأ تقييم الأطفال لنهاية الفصل الأول، لقياس تمكّنهم من المهارات والمعارف.\nنؤكد أهمية انتظام الحضور في جميع الحصص الافتراضية عبر كلاسيرا والالتزام بالأوقات وعدم التغيّب، ليتمكّن المعلمات من التقييم بدقة.\nإدارة الروضة"},
+ {k:"teacher",who:"Ms. Mona",dt:"16 Dec",imp:false,
+  sEn:"Arabic",sAr:"عربي",
+  bEn:"(No text — attachment only.)",bAr:"(لا يوجد نص — مرفق فقط.)"},
+ {k:"teacher",who:"Ms. Mona",dt:"16 Dec",imp:false,
+  sEn:"Arabic & English",sAr:"عربي وإنجليزي",
+  bEn:"Hello,\nOur stage is taking part in the Hour of Code. Please everyone join; the activity is fun and effective for the children, full of interactive, tech activities, and we'll celebrate their achievements.",
+  bAr:"السلام عليكم،\nتشارك مرحلتنا في (ساعة البرمجة). أرجو من الجميع المشاركة؛ النشاط ممتع وفعّال للأطفال ومليء بالأنشطة التفاعلية والتقنية، وسنحتفي بإنجازاتهم."},
+ {k:"teacher",who:"Ms. Abrar",dt:"16 Dec",imp:false,
+  sEn:"Art",sAr:"رسم",
+  bEn:"Because our brave soldiers deserve our love and loyalty, we invite you and your children to offer them a word from the heart, a sincere prayer, or a drawing of love and gratitude. 💚🇸🇦\nParticipation is optional.\n(Link removed from this page.)",
+  bAr:"لأن جنودنا البواسل يستحقون كل الحب والوفاء، ندعوكم للمشاركة مع أطفالكم بإهدائهم كلمة من القلب أو دعوة صادقة أو رسمة تعبّر عن الحب والامتنان. 💚🇸🇦\nالمشاركة اختيارية.\n(حُذف الرابط من هذه الصفحة.)"},
+ {k:"admin",who:"Reef Alrubish",dt:"14 Dec",imp:false,
+  sEn:"Arabic Language Day",sAr:"يوم اللغة العربية",
+  bEn:"Arabic Language Day: an Arabic audio activity link was shared (via Google Drive).\n(Link removed from this page.)",
+  bAr:"يوم اللغة العربية: تم إرفاق رابط نشاط صوتي عربي (عبر Google Drive).\n(الرابط حُذف من هذه الصفحة.)"},
+ {k:"teacher",who:"Ms. Nouf",dt:"14 Dec",imp:false,
+  sEn:"Science",sAr:"علوم (بالإنجليزية)",
+  bEn:"Dear parents,\nKindly see the attachment for our online science class tomorrow. We will start at 9:30 AM. Thank you for your support!",
+  bAr:"أولياء الأمور الكرام،\nيرجى الاطلاع على المرفق لحصة العلوم غدًا عبر الإنترنت، نبدأ الساعة 9:30 صباحًا. شكرًا لدعمكم.\n(الرسالة الأصلية بالإنجليزية.)"},
+ {k:"teacher",who:"Ms. Noura",dt:"12 Dec",imp:false,
+  sEn:"Music",sAr:"موسيقى",
+  bEn:"Hello,\nThis week's Music lesson: making sounds by tapping on different surfaces.\nPlease provide: a plastic surface, a wooden surface, and a metal surface.",
+  bAr:"السلام عليكم،\nدرس الموسيقى هذا الأسبوع: تأليف أصوات عبر الضرب على أسطح متنوعة.\nيرجى توفير: سطح بلاستيك، سطح خشبي، وسطح معدني."}
+];
+const TAG={teacher:"👩‍🏫",admin:"📣",system:"⚙️"};
+var lang="en";
+const pad=n=>String(n).padStart(2,"0");
+const hm=m=>{var h=Math.floor(m/60),ap=h<12?"AM":"PM",hh=h%12||12;return hh+":"+pad(m%60)+" "+ap;};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function riyadh(){
+  const p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Riyadh",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false,day:"numeric",month:"short"}).formatToParts(new Date());
+  const g=t=>p.find(x=>x.type===t).value;
+  const wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g("weekday")];
+  let h=parseInt(g("hour"));if(h===24)h=0;
+  var mn=parseInt(g("minute")),ap=h<12?"AM":"PM",hh=h%12||12,hij="";
+  try{hij=new Intl.DateTimeFormat("en-TN-u-ca-islamic-umalqura",{timeZone:"Asia/Riyadh",day:"numeric",month:"long",year:"numeric"}).format(new Date())+" AH";}catch(e){}
+  return{wd,min:h*60+mn,clock:hh+":"+pad(mn)+" "+ap,date:g("weekday")+", "+g("day")+" "+g("month"),hij:hij};
+}
+function chip(k){const s=SUBJ[k];return s?'<span class="chip" style="background:'+s.c+'">'+s.e+' '+s.en+'<small>'+s.ar+'</small></span>':'';}
+function renderWeek(todayIdx){
+  let h="<tr><th>Time</th>";DAYS.forEach((d,i)=>h+='<th class="'+(i===todayIdx?'today':'')+'">'+d.slice(0,3)+'</th>');h+="</tr>";
+  PER.forEach((p,pi)=>{h+='<tr><td class="tcol">'+hm(p[0])+'<br>'+hm(p[1])+'</td>';
+    DAYS.forEach((d,di)=>h+='<td class="'+(di===todayIdx?'today':'')+'">'+chip(GRID[pi][di])+'</td>');h+="</tr>";});
+  document.getElementById("week").innerHTML=h;
+}
+function fmtGap(m){if(m<60)return m+" min";const h=Math.floor(m/60),r=m%60;return h+"h"+(r?" "+r+"m":"");}
+function renderMsgs(){
+  var el=document.getElementById("msgs");el.innerHTML="";
+  var rtl=(lang==="ar");
+  MSGS.forEach(function(m){
+    var subj=rtl?m.sAr:m.sEn, body=rtl?m.bAr:m.bEn;
+    var div=document.createElement("div");
+    div.className="msg"+(m.imp?" important":"");
+    div.innerHTML='<div class="mt">'+TAG[m.k]+'</div>'
+      +'<div class="mb">'
+      +'<div class="subj"'+(rtl?' dir="rtl"':'')+'>'+(m.imp?'⭐ ':'')+esc(subj)+'</div>'
+      +'<div class="who">'+esc(m.who)+' · '+m.dt+'</div>'
+      +'<div class="detail"'+(rtl?' dir="rtl"':'')+'>'+esc(body)+'</div>'
+      +'</div>'
+      +'<div class="end"><span class="cv">▸</span></div>';
+    div.addEventListener("click",function(){div.classList.toggle("open");});
+    el.appendChild(div);
+  });
+  document.getElementById("count").textContent="13 unread · 186 total";
+}
+function setLang(l){lang=l;document.getElementById("enBtn").classList.toggle("on",l==="en");
+  document.getElementById("arBtn").classList.toggle("on",l==="ar");renderMsgs();}
+function render(){
+  const n=riyadh();
+  document.getElementById("clock").textContent=n.clock;
+  document.getElementById("date").innerHTML=n.date+(n.hij?'<br><span style="opacity:.85">'+n.hij+'</span>':'');
+  const weekend=(n.wd>4);const dayIdx=weekend?0:n.wd;
+  renderWeek(weekend?-1:n.wd);
+  document.getElementById("todayTitle").textContent=weekend?"📅 No school today. Sunday's classes:":("📅 Today, "+DAYS[dayIdx]);
+  let rows="";let liveIdx=-1,nextIdx=-1;
+  PER.forEach((p,pi)=>{const k=GRID[pi][dayIdx];const s=SUBJ[k];let cls="row";
+    if(!weekend){if(n.min>=p[0]&&n.min<p[1]){cls+=" live";liveIdx=pi;}
+      else if(n.min>=p[1]){cls+=" past";}else if(nextIdx<0){nextIdx=pi;}}
+    rows+='<div class="'+cls+'"><div class="emo">'+s.e+'</div>'
+      +'<div class="time">'+hm(p[0])+' - '+hm(p[1])+'</div>'
+      +'<div class="sub">'+s.en+' <span>'+s.ar+'</span></div><div class="tch">'+s.t+'</div></div>';});
+  document.getElementById("today").innerHTML=rows;
+  const nowEl=document.getElementById("now");
+  if(weekend){nowEl.innerHTML='<div class="big-none">Weekend, no classes 🎉</div>';}
+  else if(liveIdx>=0){const s=SUBJ[GRID[liveIdx][dayIdx]];const left=PER[liveIdx][1]-n.min;
+    nowEl.innerHTML='<div class="now-subj">'+s.e+' '+s.en+'</div><div class="now-ar">'+s.ar+' · '+s.t+'</div>'
+      +'<div class="now-meta">'+hm(PER[liveIdx][0])+' - '+hm(PER[liveIdx][1])+'</div>'
+      +'<span class="pill" style="background:'+s.c+'">Ends in '+fmtGap(left)+'</span>';}
+  else if(n.min<PER[0][0]){nowEl.innerHTML='<div class="big-none">Before school ☀️</div><div class="now-meta">First class at '+hm(PER[0][0])+'</div>';}
+  else {nowEl.innerHTML='<div class="big-none">Done for today ✅</div>';}
+  const nextEl=document.getElementById("next");
+  if(weekend){nextEl.innerHTML='<div class="now-subj">'+SUBJ[GRID[0][0]].e+' '+SUBJ[GRID[0][0]].en+'</div><div class="now-meta">Sunday at '+hm(PER[0][0])+'</div>';}
+  else if(nextIdx>=0){const s=SUBJ[GRID[nextIdx][dayIdx]];const inm=PER[nextIdx][0]-n.min;
+    nextEl.innerHTML='<div class="now-subj">'+s.e+' '+s.en+'</div><div class="now-ar">'+s.ar+' · '+s.t+'</div>'
+      +'<div class="now-meta">'+hm(PER[nextIdx][0])+' - '+hm(PER[nextIdx][1])+'</div>'
+      +'<span class="pill" style="background:'+s.c+'">Starts in '+fmtGap(inm)+'</span>';}
+  else {nextEl.innerHTML='<div class="big-none">Nothing more today</div>';}
+}
+document.getElementById("enBtn").addEventListener("click",function(){setLang("en");});
+document.getElementById("arBtn").addEventListener("click",function(){setLang("ar");});
+renderMsgs();render();
+setInterval(render,20000);
+setTimeout(()=>location.reload(),30*60*1000);
+</script>
+</body>
+</html>
