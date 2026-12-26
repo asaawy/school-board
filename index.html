@@ -203,7 +203,7 @@ function riyadh(){
   const wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g("weekday")];
   let h=parseInt(g("hour"));if(h===24)h=0;
   var mn=parseInt(g("minute")),ap=h<12?"AM":"PM",hh=h%12||12,hij="";
-  try{hij=new Intl.DateTimeFormat("en-TN-u-ca-islamic-umalqura",{timeZone:"Asia/Riyadh",day:"numeric",month:"long",year:"numeric"}).format(new Date())+" AH";}catch(e){}
+  try{hij=new Intl.DateTimeFormat("en-TN-u-ca-islamic-umalqura",{timeZone:"Asia/Riyadh",day:"numeric",month:"long",year:"numeric"}).format(new Date());}catch(e){}
   return{wd,min:h*60+mn,clock:hh+":"+pad(mn)+" "+ap,date:g("weekday")+", "+g("day")+" "+g("month"),hij:hij};
 }
 function chip(k){const s=SUBJ[k];return s?'<span class="chip" style="background:'+s.c+'">'+s.e+' '+s.en+'<small>'+s.ar+'</small></span>':'';}
