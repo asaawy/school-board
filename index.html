@@ -99,7 +99,7 @@
     <div class="clock"><div class="t" id="clock">--:--</div><div class="d" id="date"></div></div>
   </div>
 
-  <div class="banner" id="banner">Schedule below is a sample week. Next week's real timetable loads tonight once the school publishes it. Messages synced 26 Dec, 4:38 PM.</div>
+  <div class="banner" id="banner">Live timetable for this week, 27 to 31 Dec 2026 (last week of term 1). Messages synced 27 Dec, 12:20 AM.</div>
 
   <div class="cards">
     <div class="card"><div class="lbl">On now</div><div id="now"></div></div>
@@ -122,7 +122,7 @@
 
   <footer>
     From Classera, Riyadh Schools. Times in Riyadh time.<br>
-    Sample schedule, week of 20 to 24 Dec 2026. Messages are a snapshot from 26 Dec 2026, refreshed when synced. Login codes and private links are not shown.
+    Timetable for the week of 27 to 31 Dec 2026 (last week of term 1). Messages are a snapshot from 27 Dec 2026, refreshed when synced. Login codes and private links are not shown.
   </footer>
 </div>
 
@@ -139,11 +139,15 @@ const PER=[[435,480],[480,510],[510,540],[540,570],[570,600],[600,630],[630,660]
 const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday"];
 const GRID=[
  ["A","A","A","A","E"],["E","E","R","E","Q"],["E","E","E","E","E"],
- ["A","A","A","Q","A"],["A","M","Q","E","A"],["R","A","A","E","A"],
+ ["A","A","A","Q","A"],["AM","Q","E","A","E"],["R","A","A","E","A"],
  ["E","E","E","E","E"],["E","E","E","P","A"],["E","A","A","E","E"],
  ["A","M","A","A","P"],["A","A","P","A","A"]
 ];
 const MSGS=[
+ {k:"admin",who:"Deema Alzamil",dt:"26 Dec",imp:false,
+  sEn:"\"Mom reads to me & my friends\" program",sAr:"برنامج أمي تقرأ لي ولأصحابي (في الحصص الافتراضية)",
+  bEn:"Mom's Online Story Time with My Friends.\nA mother reads a story to her child and the classmates during a virtual class, in Arabic or English. It aims to make reading fun and strengthen the bond between child and mother.\nWhen: this week (Week 18, 27-31 December), on a day and time agreed with the classroom teachers.\nTo take part, coordinate with Ms. Mona or Ms. Nouf to pick your slot.",
+  bAr:"برنامج أمي تقرأ لي ولأصحابي في الحصص الافتراضية.\nتقوم الأم بقراءة قصة لطفلها ولأصدقائه باللغة العربية أو الإنجليزية، بهدف تحبيب القراءة وتقوية العلاقة بين الطفل ووالدته.\nالموعد: هذا الأسبوع (الأسبوع 18، من 27 إلى 31 ديسمبر)، في يوم ووقت يُتفق عليهما مع معلمات الفصل.\nللمشاركة، نسّقوا مع المعلمة منى أو نوف لتحديد الموعد."},
  {k:"system",who:"Classera",dt:"22 Dec",imp:false,
   sEn:"Discover your child's talents (Mawhiba)",sAr:"ساعد ابنك على اكتشاف قدراته مع موهبة",
   bEn:"Dear parents,\nClassera invites you to register your children in the national gifted-students program (Mawhiba), for grades 3 to 10, via the multiple mental-abilities scale.\nRegistration is open until 28 December 2026.\nDetails: s.mawhiba.sa/NPG\n(General Classera promo; it targets grade 3 and up, so likely not for KG.)",
@@ -217,7 +221,8 @@ function riyadh(){
   try{hij=new Intl.DateTimeFormat("en-TN-u-ca-islamic-umalqura",{timeZone:"Asia/Riyadh",day:"numeric",month:"long",year:"numeric"}).format(new Date());}catch(e){}
   return{wd,min:h*60+mn,clock:hh+":"+pad(mn)+" "+ap,date:g("weekday")+", "+g("day")+" "+g("month"),hij:hij};
 }
-function chip(k){const s=SUBJ[k];return s?'<span class="chip" style="background:'+s.c+'">'+s.e+' '+s.en+'<small>'+s.ar+'</small></span>':'';}
+function chip(v){return v.split("").map(function(k){var s=SUBJ[k];return s?'<span class="chip" style="background:'+s.c+'">'+s.e+' '+s.en+'<small>'+s.ar+'</small></span>':'';}).join('');}
+function sInfo(v){var ks=v.split(""),pr=SUBJ[ks[0]];return{e:pr.e,c:pr.c,en:ks.map(function(k){return SUBJ[k].en;}).join(" + "),ar:ks.map(function(k){return SUBJ[k].ar;}).join(" + "),t:ks.map(function(k){return SUBJ[k].t;}).join(" / ")};}
 function renderWeek(todayIdx){
   let h="<tr><th>Time</th>";DAYS.forEach((d,i)=>h+='<th class="'+(i===todayIdx?'today':'')+'">'+d.slice(0,3)+'</th>');h+="</tr>";
   PER.forEach((p,pi)=>{h+='<tr><td class="tcol">'+hm(p[0])+'<br>'+hm(p[1])+'</td>';
@@ -242,7 +247,7 @@ function renderMsgs(){
     div.addEventListener("click",function(){div.classList.toggle("open");});
     el.appendChild(div);
   });
-  document.getElementById("count").textContent="13 unread · 186 total";
+  document.getElementById("count").textContent="13 unread · 187 total";
 }
 function setLang(l){lang=l;document.getElementById("enBtn").classList.toggle("on",l==="en");
   document.getElementById("arBtn").classList.toggle("on",l==="ar");renderMsgs();}
@@ -254,7 +259,7 @@ function render(){
   renderWeek(weekend?-1:n.wd);
   document.getElementById("todayTitle").textContent=weekend?"📅 No school today. Sunday's classes:":("📅 Today, "+DAYS[dayIdx]);
   let rows="";let liveIdx=-1,nextIdx=-1;
-  PER.forEach((p,pi)=>{const k=GRID[pi][dayIdx];const s=SUBJ[k];let cls="row";
+  PER.forEach((p,pi)=>{const s=sInfo(GRID[pi][dayIdx]);let cls="row";
     if(!weekend){if(n.min>=p[0]&&n.min<p[1]){cls+=" live";liveIdx=pi;}
       else if(n.min>=p[1]){cls+=" past";}else if(nextIdx<0){nextIdx=pi;}}
     rows+='<div class="'+cls+'"><div class="emo">'+s.e+'</div>'
@@ -263,7 +268,7 @@ function render(){
   document.getElementById("today").innerHTML=rows;
   const nowEl=document.getElementById("now");
   if(weekend){nowEl.innerHTML='<div class="big-none">Weekend, no classes 🎉</div>';}
-  else if(liveIdx>=0){const s=SUBJ[GRID[liveIdx][dayIdx]];const left=PER[liveIdx][1]-n.min;
+  else if(liveIdx>=0){const s=sInfo(GRID[liveIdx][dayIdx]);const left=PER[liveIdx][1]-n.min;
     nowEl.innerHTML='<div class="now-subj">'+s.e+' '+s.en+'</div><div class="now-ar">'+s.ar+' · '+s.t+'</div>'
       +'<div class="now-meta">'+hm(PER[liveIdx][0])+' - '+hm(PER[liveIdx][1])+'</div>'
       +'<span class="pill" style="background:'+s.c+'">Ends in '+fmtGap(left)+'</span>';}
@@ -271,7 +276,7 @@ function render(){
   else {nowEl.innerHTML='<div class="big-none">Done for today ✅</div>';}
   const nextEl=document.getElementById("next");
   if(weekend){nextEl.innerHTML='<div class="now-subj">'+SUBJ[GRID[0][0]].e+' '+SUBJ[GRID[0][0]].en+'</div><div class="now-meta">Sunday at '+hm(PER[0][0])+'</div>';}
-  else if(nextIdx>=0){const s=SUBJ[GRID[nextIdx][dayIdx]];const inm=PER[nextIdx][0]-n.min;
+  else if(nextIdx>=0){const s=sInfo(GRID[nextIdx][dayIdx]);const inm=PER[nextIdx][0]-n.min;
     nextEl.innerHTML='<div class="now-subj">'+s.e+' '+s.en+'</div><div class="now-ar">'+s.ar+' · '+s.t+'</div>'
       +'<div class="now-meta">'+hm(PER[nextIdx][0])+' - '+hm(PER[nextIdx][1])+'</div>'
       +'<span class="pill" style="background:'+s.c+'">Starts in '+fmtGap(inm)+'</span>';}
